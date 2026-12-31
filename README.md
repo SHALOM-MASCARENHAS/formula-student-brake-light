@@ -4,7 +4,7 @@ A small analog board that turns on the brake light of Team Arion's Formula Stude
 
 ![PCB layout, top and bottom](docs/pcb-layout.png)
 
-**Status:** version 1 is built, tested and on the car. The main lesson from it is that the comparator needs [hysteresis](#main-lesson-hysteresis).
+**Status:** version 1 is built, tested and fitted on the car. The main lesson from it is that the comparator needs [hysteresis](#main-lesson-hysteresis).
 
 ## Why we made it
 
@@ -32,7 +32,7 @@ Our earlier car used a mechanical switch at the pedal. Its contacts bounced and 
 
 ## Main lesson: hysteresis
 
-Version 1 has one threshold for both on and off. When the driver holds the pedal near that point, small noise on the signal can cross it many times, and the light can flicker. The comparator has only about 3 mV of hysteresis inside it, which is too little for a signal in a car.
+Version 1 has one threshold for both on and off. When the driver holds the pedal near that point, even a little noise can push the signal across it many times, and the light can flicker. The comparator has only about 3 mV of hysteresis inside it, which is too little for the electrical noise in a car.
 
 The fix is two thresholds: a higher one to turn on and a lower one to turn off.
 
@@ -47,14 +47,14 @@ The gap between the thresholds is then:
 
 With the trimmer at 2.50 V, the light turns on at 2.55 V and off at 2.45 V.
 
-**Why R5 is needed:** without it, R6 connects straight to C7. The capacitor then slows the feedback down, so it arrives too late to stop fast switching. R5 lets part of the feedback act at once.
+**Why R5 is needed:** without it, R6 connects straight to C7. The capacitor then slows the feedback down, so it acts too late to stop fast switching. R5 lets part of the feedback act at once.
 
 | Choice | Gain | Cost |
 |---|---|---|
 | Smaller R6, wider gap | More noise rejection | The light turns off later as the pedal is released |
 | Larger R6, narrower gap | Closer to a single threshold | Less noise rejection |
 
-The board has to be tested again on the car before the final value is chosen.
+The new circuit has to be tested on the car before the final value is chosen.
 
 ## Other changes for version 2
 
