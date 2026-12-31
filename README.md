@@ -82,3 +82,7 @@ The new circuit has to be tested on the car before the final value is chosen.
 ## Related
 
 The team's [Brake System Plausibility Device](https://github.com/SHALOM-MASCARENHAS/formula-student-bspd) uses hysteresis resistors on its comparators.
+
+## My role
+
+I designed the schematic and laid out the PCB as part of Team Arion, Nitte Meenakshi Institute of Technology.
