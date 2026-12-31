@@ -81,4 +81,4 @@ The board has to be tested again on the car before the final value is chosen.
 
 ## Related
 
-The team's Brake System Plausibility Device uses hysteresis resistors on its comparators.
+The team's [Brake System Plausibility Device](https://github.com/SHALOM-MASCARENHAS/formula-student-bspd) uses hysteresis resistors on its comparators.
